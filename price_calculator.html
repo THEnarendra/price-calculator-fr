@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Frame Rate Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #7209b7;
+            --danger-color: #e63946;
+            --danger-dark: #d00000;
+            --success-color: #2a9d8f;
+            --warning-color: #f4a261;
+            --wholesale-color: #ff6b35;
+            --text-color: #2b2d42;
+            --text-light: #6c757d;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.12);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 620px;
+            margin: 20px auto;
+            padding: 25px 20px 30px;
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 26px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        select,
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            margin-top: 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: var(--transition);
+            background-color: var(--card-bg);
+        }
+
+        select:focus,
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .input-error {
+            border-color: var(--danger-color) !important;
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2) !important;
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row>div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--card-bg);
+            padding: 18px 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text-light);
+            margin-top: 0;
+            transition: var(--transition);
+        }
+
+        .option-item:hover {
+            color: var(--primary-color);
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: rgba(67, 97, 238, 0.08);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .checkbox-item:hover {
+            background: rgba(67, 97, 238, 0.12);
+        }
+
+        .checkbox-item label {
+            margin-top: 0;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            font-size: 17px;
+            font-weight: 700;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+            background: var(--primary-dark);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            background: var(--danger-color);
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            margin-top: 12px;
+        }
+
+        .btn-reset:hover {
+            box-shadow: 0 6px 16px rgba(230, 57, 70, 0.4);
+            background: var(--danger-dark);
+        }
+
+        #result {
+            margin-top: 30px;
+            font-weight: bold;
+            text-align: center;
+            color: var(--text-color);
+            font-size: 18px;
+            line-height: 1.5;
+            white-space: pre-line;
+            user-select: text;
+        }
+
+        .cost-breakdown {
+            border-radius: var(--border-radius);
+            padding: 18px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-color);
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+        }
+
+        #toggleDetailsBtn {
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 15px;
+            background: var(--text-light);
+            box-shadow: 0 3px 8px rgba(108, 117, 125, 0.3);
+        }
+
+        #toggleDetailsBtn:hover {
+            background: #5a6268;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .customer-rate {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: var(--success-color);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 3px solid var(--success-color);
+        }
+
+        .wholesale-rate {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: var(--wholesale-color);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 3px solid var(--wholesale-color);
+        }
+
+        .material-details {
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        .breakdown-section {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breakdown-section:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-section-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-size: 15px;
+        }
+
+        .customer-breakdown {
+            background: #e8f5e8;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .wholesale-breakdown {
+            background: #fff0eb;
+            border-left: 4px solid var(--wholesale-color);
+        }
+
+        .internal-breakdown {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .result-highlight {
+            color: var(--success-color);
+            font-size: 22px;
+            font-weight: 800;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .wholesale-highlight {
+            color: var(--wholesale-color);
+            font-size: 22px;
+            font-weight: 800;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .formula-display {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary-color);
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .rate-comparison {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .rate-card {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .customer-card {
+            background: #e8f5e8;
+            border: 2px solid var(--success-color);
+        }
+
+        .wholesale-card {
+            background: #fff0eb;
+            border: 2px solid var(--wholesale-color);
+        }
+
+        .rate-type {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .rate-value {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            body {
+                margin: 10px;
+                padding: 20px 15px;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .options-group,
+            .checkbox-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .rate-comparison {
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h2><i class="fas fa-calculator"></i> Photo Frame Rate Calculator</h2>
+
+
+
+    <div class="section-title">Frame Dimensions & Materials</div>
+
+    <!-- Row for Moulding Size and Moulding Rate -->
+    <div class="row">
+        <div>
+            <label for="mouldingSize">Moulding Size</label>
+            <select id="mouldingSize" required>
+                <option value="0.5">0.5 inch</option>
+                <option value="1.0">1.0 inch</option>
+                <option value="1.5">1.5 inch</option>
+                <option value="2.0">2.0 inch</option>
+            </select>
+            <div class="error-message" id="mouldingSizeError">Please select a moulding size</div>
+        </div>
+        <div>
+            <label for="mouldingRate">Moulding Rate (Per Stick)</label>
+            <input type="number" id="mouldingRate" min="0" step="1" placeholder="Enter rate" />
+            <div class="error-message" id="mouldingRateError">Please enter a valid moulding rate</div>
+            <div class="input-hint">Rate for one stick of moulding</div>
+        </div>
+    </div>
+
+    <!-- Row for Frame Width and Frame Length -->
+    <div class="row">
+        <div>
+            <label for="frameWidth">Frame Width (inch)</label>
+            <input type="number" id="frameWidth" min="0" required step="1" placeholder="Enter width" />
+            <div class="error-message" id="frameWidthError">Please enter a valid frame width</div>
+        </div>
+        <div>
+            <label for="frameLength">Frame Length (inch)</label>
+            <input type="number" id="frameLength" min="0" step="1" placeholder="Enter length" />
+            <div class="error-message" id="frameLengthError">Please enter a valid frame length</div>
+        </div>
+    </div>
+
+    <!-- Row for Front Material and Back Material -->
+    <div class="row">
+        <div>
+            <label for="frontMaterial">Front Material</label>
+            <select id="frontMaterial">
+                <option value="0" selected>None</option>
+                <option value="a4ohp">A4 OHP</option>
+                <option value="12x18ohp">12X18 OHP</option>
+                <option value="pvc">PVC</option>
+                <option value="2mmglass">2mm Glass</option>
+                <option value="3mmglass">3mm Glass</option>
+                <option value="plastic">Plastic</option>
+                <option value="acrylic">Acrylic</option>
+            </select>
+        </div>
+        <div>
+            <label for="backMaterial">Back Material</label>
+            <select id="backMaterial">
+                <option value="2mmmdf">2mm MDF</option>
+                <option value="3mmmdf">3mm MDF</option>
+                <option value="4mmmdf">4mm MDF</option>
+                <option value="6mmmdf">6mm MDF</option>
+            </select>
+            <div class="error-message" id="backMaterialError">Please select a back material</div>
+        </div>
+    </div>
+
+    <div class="section-title">Product Type & Options</div>
+
+    <div class="card">
+        <div class="card-title"><i class="fas fa-print"></i> Product Type</div>
+        <div class="options-group">
+            <div class="option-item">
+                <input type="radio" name="productType" value="none" id="productNone" checked>
+                <label for="productNone">None</label>
+            </div>
+            <div class="option-item">
+                <input type="radio" name="productType" value="print" id="productPrint">
+                <label for="productPrint">Print</label>
+            </div>
+            <div class="option-item">
+                <input type="radio" name="productType" value="poster" id="productPoster">
+                <label for="productPoster">Poster</label>
+            </div>
+            <div class="option-item">
+                <input type="radio" name="productType" value="custom" id="productCustom">
+                <label for="productCustom">Custom Rate</label>
+            </div>
+        </div>
+
+        <div class="size-select">
+            <label for="sizeOptions">Select Size</label>
+            <select id="sizeOptions" disabled></select>
+        </div>
+
+        <div class="custom-rate-input">
+            <label for="customRate">Enter custom rate (₹)</label>
+            <input type="number" id="customRate" placeholder="Enter custom rate" step="0.01" min="0" disabled />
+            <div class="error-message" id="customRateError">Please enter a valid custom rate</div>
+        </div>
+    </div>
+
+    <div class="section-title">Additional Services</div>
+
+    <div class="checkbox-group">
+        <div class="checkbox-item">
+            <input type="checkbox" id="urgentCheckbox">
+            <label for="urgentCheckbox"><i class="fas fa-bolt"></i> Urgent Service</label>
+        </div>
+        <div class="checkbox-item">
+            <input type="checkbox" id="editingCheckbox">
+            <label for="editingCheckbox"><i class="fas fa-edit"></i> Photo Editing</label>
+        </div>
+        <div class="checkbox-item">
+            <input type="checkbox" id="lgpLightCheckbox">
+            <label for="lgpLightCheckbox"><i class="fas fa-lightbulb"></i> LGP Light</label>
+        </div>
+    </div>
+
+    <button id="calculateBtn">
+        <span id="calculateText"><i class="fas fa-calculator"></i> Calculate Rates</span>
+        <span id="calculateSpinner" class="loading" style="display: none;"></span>
+    </button>
+    <button type="button" id="resetBtn" class="btn-reset"><i class="fas fa-redo"></i> Reset Form</button>
+
+    <div id="result"></div>
+
+    <!-- Rate Comparison Cards -->
+    <div class="rate-comparison" id="rateComparison" style="display: none;">
+        <div class="rate-card customer-card">
+            <div class="rate-type" style="color: var(--success-color);">Customer Rate</div>
+            <div class="rate-value" style="color: var(--success-color);" id="customerRateValue">₹0.00</div>
+            <div style="font-size: 12px; margin-top: 5px;">Retail Price</div>
+        </div>
+        <div class="rate-card wholesale-card">
+            <div class="rate-type" style="color: var(--wholesale-color);">Wholesale Rate</div>
+            <div class="rate-value" style="color: var(--wholesale-color);" id="wholesaleRateValue">₹0.00</div>
+            <div style="font-size: 12px; margin-top: 5px;">Bulk/Dealer Price</div>
+        </div>
+    </div>
+
+    <!-- Internal breakdown -->
+    <button id="toggleDetailsBtn"><i class="fas fa-eye"></i> Show Internal Details</button>
+    <div class="cost-breakdown internal-breakdown" id="internalBreakdown" style="display: none;">
+        <h3 style="margin-top: 0; color: #856404;"><i class="fas fa-cogs"></i> Internal Cost Breakdown</h3>
+        <div id="internalBreakdownContent"></div>
+    </div>
+
+    <script>
+        // Configuration constants
+        const CONFIG = {
+            stickLength: 114, // inches
+            makingCharges: 10,
+            largeFrameThreshold: { width: 12, height: 18 },
+            urgentCharges: { large: 100, small: 50 },
+            editingCharges: { large: 100, small: 50 },
+            lgpCharge: 150,
+            customerMarkup: 2, // 100% markup for customer rate
+            wholesaleMarkup: 1.5 // 50% markup for wholesale rate
+        };
+
+        // Product options data
+        const PRODUCT_OPTIONS = {
+            print: [
+                { value: '6X8', text: '6X8 - ₹15', cost: 15 },
+                { value: 'A4', text: 'A4 - ₹30', cost: 30 },
+                { value: '12X18', text: '12X18 - ₹110', cost: 110 },
+                { value: '18X24', text: '18X24 - ₹260', cost: 260 },
+                { value: '24X36', text: '24X36 - ₹470', cost: 470 },
+                { value: '24X36 LED', text: '24X36 LED - ₹200', cost: 200 }
+            ],
+            poster: [
+                { value: '5X7', text: '5X7 - ₹2', cost: 2 },
+                { value: '9X11', text: '9X11 - ₹4', cost: 4 },
+                { value: '12X16', text: '12X16 - ₹8', cost: 8 },
+                { value: '12X18 P', text: '12X18 P - ₹7', cost: 7 },
+                { value: '12X18 T', text: '12X18 T - ₹16', cost: 16 },
+                { value: '18X24 P', text: '18X24 P - ₹18', cost: 18 },
+                { value: '18X24 T', text: '18X24 T - ₹28', cost: 28 },
+                { value: '18X24 Z', text: '18X24 Z - ₹35', cost: 35 },
+                { value: '20X30 V', text: '20X30 V - ₹140', cost: 140 },
+                { value: '24X36', text: '24X36 - ₹90', cost: 90 }
+            ]
+        };
+
+        // Material data
+        const MATERIALS = {
+            front: {
+                "a4ohp": { sheetRate: 4.5, sheetSize: { width: 8.3, height: 11.7 } },
+                "12x18ohp": { sheetRate: 16, sheetSize: { width: 12, height: 18 } },
+                "pvc": { sheetRate: 300, sheetSize: { width: 36, height: 72 } },
+                "2mmglass": { sheetRate: 125, sheetSize: { width: 24, height: 36 } },
+                "3mmglass": { sheetRate: 1600, sheetSize: { width: 48, height: 96 } },
+                "plastic": { sheetRate: 925, sheetSize: { width: 48, height: 96 } },
+                "acrylic": { sheetRate: 2500, sheetSize: { width: 48, height: 96 } },
+                "lgpLight": { sheetRate: 2500, sheetSize: { width: 48, height: 96 } }
+            },
+            back: {
+                "2mmmdf": { sheetRate: 190, sheetSize: { width: 48, height: 96 } },
+                "3mmmdf": { sheetRate: 373, sheetSize: { width: 48, height: 96 } },
+                "4mmmdf": { sheetRate: 514, sheetSize: { width: 48, height: 96 } },
+                "6mmmdf": { sheetRate: 645, sheetSize: { width: 48, height: 96 } }
+            }
+        };
+
+        // DOM elements
+        const elements = {
+            mouldingSize: document.getElementById('mouldingSize'),
+            mouldingRate: document.getElementById('mouldingRate'),
+            frameWidth: document.getElementById('frameWidth'),
+            frameLength: document.getElementById('frameLength'),
+            frontMaterial: document.getElementById('frontMaterial'),
+            backMaterial: document.getElementById('backMaterial'),
+            productTypeRadios: document.querySelectorAll('input[name="productType"]'),
+            sizeOptions: document.getElementById('sizeOptions'),
+            customRate: document.getElementById('customRate'),
+            urgentCheckbox: document.getElementById('urgentCheckbox'),
+            editingCheckbox: document.getElementById('editingCheckbox'),
+            lgpLightCheckbox: document.getElementById('lgpLightCheckbox'),
+            calculateBtn: document.getElementById('calculateBtn'),
+            calculateText: document.getElementById('calculateText'),
+            calculateSpinner: document.getElementById('calculateSpinner'),
+            resetBtn: document.getElementById('resetBtn'),
+            result: document.getElementById('result'),
+            rateComparison: document.getElementById('rateComparison'),
+            customerRateValue: document.getElementById('customerRateValue'),
+            wholesaleRateValue: document.getElementById('wholesaleRateValue'),
+            toggleDetailsBtn: document.getElementById('toggleDetailsBtn'),
+            internalBreakdown: document.getElementById('internalBreakdown'),
+            internalBreakdownContent: document.getElementById('internalBreakdownContent')
+        };
+
+        // Error elements
+        const errorElements = {
+            mouldingSize: document.getElementById('mouldingSizeError'),
+            mouldingRate: document.getElementById('mouldingRateError'),
+            frameWidth: document.getElementById('frameWidthError'),
+            frameLength: document.getElementById('frameLengthError'),
+            backMaterial: document.getElementById('backMaterialError'),
+            customRate: document.getElementById('customRateError')
+        };
+
+        // Initialize the application
+        function init() {
+            setupEventListeners();
+            showDropdownOptions();
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Input event listeners for real-time calculation
+            const inputIds = [
+                'mouldingSize', 'mouldingRate', 'frameWidth', 'frameLength',
+                'frontMaterial', 'backMaterial', 'sizeOptions', 'customRate'
+            ];
+
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', calculateCost);
+                    el.addEventListener('change', calculateCost);
+                }
+            });
+
+            // Checkbox event listeners
+            ['urgentCheckbox', 'editingCheckbox', 'lgpLightCheckbox'].forEach(id => {
+                document.getElementById(id).addEventListener('change', calculateCost);
+            });
+
+            // Product type radio buttons
+            elements.productTypeRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    showDropdownOptions();
+                    calculateCost();
+                });
+            });
+
+            // Button event listeners
+            elements.calculateBtn.addEventListener('click', calculateCost);
+            elements.resetBtn.addEventListener('click', resetForm);
+            elements.toggleDetailsBtn.addEventListener('click', toggleDetails);
+        }
+
+        // Show appropriate dropdown options based on product type
+        function showDropdownOptions() {
+            const selectedType = document.querySelector('input[name="productType"]:checked').value;
+            const dropdown = elements.sizeOptions;
+            const customInput = elements.customRate;
+
+            dropdown.innerHTML = '';
+            dropdown.disabled = true;
+            customInput.disabled = true;
+            customInput.value = '';
+
+            if (selectedType === 'print' || selectedType === 'poster') {
+                dropdown.disabled = false;
+                PRODUCT_OPTIONS[selectedType].forEach(opt => {
+                    const optionElem = document.createElement('option');
+                    optionElem.value = opt.value;
+                    optionElem.text = opt.text;
+                    optionElem.setAttribute('data-cost', opt.cost);
+                    dropdown.add(optionElem);
+                });
+            } else if (selectedType === 'custom') {
+                customInput.disabled = false;
+            }
+        }
+
+        // Validate all inputs
+        function validateInputs() {
+            let isValid = true;
+            const errors = {};
+
+            // Reset all errors
+            Object.keys(errorElements).forEach(key => {
+                errorElements[key].style.display = 'none';
+                const inputEl = document.getElementById(key);
+                if (inputEl) inputEl.classList.remove('input-error');
+            });
+
+            // Validate frame dimensions
+            const frameW = parseFloat(elements.frameWidth.value);
+            const frameL = parseFloat(elements.frameLength.value);
+
+            if (!frameW || frameW <= 0 || frameW > 100) {
+                errors.frameWidth = 'Frame width must be between 1 and 100 inches';
+                isValid = false;
+            }
+
+            if (!frameL || frameL <= 0 || frameL > 100) {
+                errors.frameLength = 'Frame length must be between 1 and 100 inches';
+                isValid = false;
+            }
+
+            // Validate moulding rate
+            const mouldRate = parseFloat(elements.mouldingRate.value);
+            if (!mouldRate || mouldRate <= 0) {
+                errors.mouldingRate = 'Please enter a valid moulding rate';
+                isValid = false;
+            }
+
+            // Validate custom rate if custom product type is selected
+            const selectedType = document.querySelector('input[name="productType"]:checked').value;
+            if (selectedType === 'custom') {
+                const customRateVal = parseFloat(elements.customRate.value);
+                if (!customRateVal || customRateVal < 0) {
+                    errors.customRate = 'Please enter a valid custom rate';
+                    isValid = false;
+                }
+            }
+
+            // Show errors
+            Object.keys(errors).forEach(key => {
+                if (errorElements[key]) {
+                    errorElements[key].textContent = errors[key];
+                    errorElements[key].style.display = 'block';
+                    const inputEl = document.getElementById(key);
+                    if (inputEl) inputEl.classList.add('input-error');
+                }
+            });
+
+            return isValid;
+        }
+
+        // Calculate the maximum number of pieces from a sheet
+        function calcMaxPieces(sheetSize, width, length) {
+            if (!sheetSize || !sheetSize.width || !sheetSize.height) return 0;
+            const pcs1 = Math.floor(sheetSize.width / width) * Math.floor(sheetSize.height / length);
+            const pcs2 = Math.floor(sheetSize.width / length) * Math.floor(sheetSize.height / width);
+            return Math.max(pcs1, pcs2);
+        }
+
+        // Calculate moulding cost
+        function calculateMouldingCost(frameW, frameL, mouldSize, mouldRate) {
+            const totalMouldingWithWaste = ((frameW + frameL) * 2) + (mouldSize * 8);
+            const framesPerStick = CONFIG.stickLength / totalMouldingWithWaste;
+            const roundedframesPerStick = Math.floor(framesPerStick * 2) / 2;
+
+            let totalSticks, mouldingCostPerFrame;
+            if (roundedframesPerStick >= 1) {
+                mouldingCostPerFrame = mouldRate / roundedframesPerStick;
+                totalSticks = 1;
+            } else {
+                totalSticks = Math.ceil((totalMouldingWithWaste / CONFIG.stickLength) * 2) / 2;
+                mouldingCostPerFrame = mouldRate * totalSticks;
+            }
+
+            return {
+                cost: parseFloat(mouldingCostPerFrame.toFixed(2)),
+                totalMoulding: totalMouldingWithWaste,
+                framesPerStick: roundedframesPerStick,
+                totalSticks: totalSticks
+            };
+        }
+
+        // Calculate material cost
+        function calculateMaterialCost(materialType, frameW, frameL, materialKey) {
+            if (materialType === 'front' && materialKey === '3mmglass') {
+                // Special calculation for 3mm glass
+                const widthFt = frameW / 12;
+                const lengthFt = frameL / 12;
+                const area = widthFt * lengthFt;
+                const roundedArea = Math.ceil(area * 2) / 2;
+                return {
+                    cost: parseFloat((roundedArea * 38).toFixed(2)),
+                    maxPieces: 0,
+                    name: '3mm Glass (custom rate)',
+                    sheetSize: null,
+                    sheetRate: 38,
+                    area: roundedArea
+                };
+            } else {
+                const materialData = MATERIALS[materialType][materialKey];
+                const maxPieces = calcMaxPieces(materialData.sheetSize, frameW, frameL);
+                const cost = maxPieces > 0 ? parseFloat((materialData.sheetRate / maxPieces).toFixed(2)) : 0;
+
+                return {
+                    cost: cost,
+                    maxPieces: maxPieces,
+                    name: materialKey,
+                    sheetSize: materialData.sheetSize,
+                    sheetRate: materialData.sheetRate
+                };
+            }
+        }
+
+        // Calculate additional charges
+        function calculateAdditionalCharges(frameW, frameL) {
+            const isLargeFrame = frameW >= CONFIG.largeFrameThreshold.width &&
+                frameL >= CONFIG.largeFrameThreshold.height;
+
+            let charges = 0;
+            let breakdown = [];
+
+            if (elements.urgentCheckbox.checked) {
+                const charge = isLargeFrame ? CONFIG.urgentCharges.large : CONFIG.urgentCharges.small;
+                charges += charge;
+                breakdown.push({ name: 'Urgent Charge', amount: charge });
+            }
+
+            if (elements.editingCheckbox.checked) {
+                const charge = isLargeFrame ? CONFIG.editingCharges.large : CONFIG.editingCharges.small;
+                charges += charge;
+                breakdown.push({ name: 'Editing Charge', amount: charge });
+            }
+
+            return {
+                total: charges,
+                breakdown: breakdown
+            };
+        }
+
+        // Calculate print/poster/custom charges
+        function calculatePrintCharges() {
+            const rateType = document.querySelector('input[name="productType"]:checked').value;
+
+            if (rateType === 'custom') {
+                return parseFloat(elements.customRate.value) || 0;
+            } else if (rateType === 'print' || rateType === 'poster') {
+                if (!elements.sizeOptions.disabled && elements.sizeOptions.selectedIndex >= 0) {
+                    return Number(elements.sizeOptions.options[elements.sizeOptions.selectedIndex].getAttribute('data-cost')) || 0;
+                }
+            }
+
+            return 0;
+        }
+
+        // Calculate the total cost and display results
+        function calculateCost() {
+            // Show loading state
+            elements.calculateText.textContent = 'Calculating...';
+            elements.calculateSpinner.style.display = 'inline-block';
+
+            // Use setTimeout to allow UI to update before heavy calculation
+            setTimeout(() => {
+                // Validate inputs first
+                if (!validateInputs()) {
+                    elements.result.innerHTML = '<div style="color: var(--danger-color);">Please fix the errors above</div>';
+                    elements.rateComparison.style.display = 'none';
+                    elements.internalBreakdown.style.display = 'none';
+
+                    // Reset button state
+                    elements.calculateText.textContent = 'Calculate Rates';
+                    elements.calculateSpinner.style.display = 'none';
+                    return;
+                }
+
+                // Get input values
+                const frameW = parseFloat(elements.frameWidth.value);
+                const frameL = parseFloat(elements.frameLength.value);
+                const mouldSize = parseFloat(elements.mouldingSize.value);
+                const mouldRate = parseFloat(elements.mouldingRate.value);
+                const frontMat = elements.frontMaterial.value;
+                const backMat = elements.backMaterial.value;
+
+                // Calculate costs for each component
+                const moulding = calculateMouldingCost(frameW, frameL, mouldSize, mouldRate);
+
+                let frontCost = { cost: 0, maxPieces: 0, name: 'None', sheetSize: null, sheetRate: 0 };
+                if (frontMat !== "0") {
+                    frontCost = calculateMaterialCost('front', frameW, frameL, frontMat);
+                }
+
+                const backCost = calculateMaterialCost('back', frameW, frameL, backMat);
+
+                // Calculate LGP light cost if selected
+                let lgpCost = { cost: 0, maxPieces: 0, name: 'LGP Light', sheetSize: null, sheetRate: 0 };
+                if (elements.lgpLightCheckbox.checked) {
+                    lgpCost = calculateMaterialCost('front', frameW, frameL, 'lgpLight');
+                }
+
+                const printCharge = calculatePrintCharges();
+                const additionalCharges = calculateAdditionalCharges(frameW, frameL);
+
+                // Calculate base costs
+                const materialCosts = moulding.cost + frontCost.cost + backCost.cost + lgpCost.cost;
+                const lgpServiceCharge = elements.lgpLightCheckbox.checked ? CONFIG.lgpCharge : 0;
+
+                // NEW FORMULA: CUSTOMER RATE = 2×(MC + FMC + BMC + LGPMC + PPC + LGPSC + MCG) + AC
+                const customerBaseCost = materialCosts + printCharge + lgpServiceCharge + CONFIG.makingCharges;
+                const customerRate = (customerBaseCost * CONFIG.customerMarkup) + additionalCharges.total;
+
+                // NEW FORMULA: WHOLESALE RATE = 1.5×(MC + FMC + BMC + LGPMC + LGPSC + MCG) + AC + PPC
+                const wholesaleBaseCost = materialCosts + lgpServiceCharge + CONFIG.makingCharges;
+                const wholesaleRate = (wholesaleBaseCost * CONFIG.wholesaleMarkup) + additionalCharges.total + printCharge;
+
+                // Calculate production cost for internal breakdown
+                const totalProductionCost = materialCosts + lgpServiceCharge + CONFIG.makingCharges + printCharge;
+                const finalCost = totalProductionCost + additionalCharges.total;
+
+                // Display results
+                displayResults(customerRate, wholesaleRate, finalCost, {
+                    moulding, frontCost, backCost, lgpCost,
+                    printCharge, additionalCharges, totalProductionCost,
+                    frameW, frameL, frontMat, backMat, materialCosts, lgpServiceCharge,
+                    customerBaseCost, wholesaleBaseCost
+                });
+
+                // Reset button state
+                elements.calculateText.textContent = 'Calculate Rates';
+                elements.calculateSpinner.style.display = 'none';
+            }, 100);
+        }
+
+        // Display the calculation results
+        function displayResults(customerRate, wholesaleRate, finalCost, details) {
+            // Show rate comparison cards
+            elements.rateComparison.style.display = 'flex';
+            elements.customerRateValue.textContent = `₹${customerRate.toFixed(2)}`;
+            elements.wholesaleRateValue.textContent = `₹${wholesaleRate.toFixed(2)}`;
+
+            // Show internal breakdown (detailed, without markup) - All details moved here
+            elements.internalBreakdown.style.display = 'none'; // Start hidden
+            let internalHTML = `
+                <div class="breakdown-section">
+                    <div class="breakdown-section-title">Customer Rate Detailed Breakdown</div>
+                    <div class="summary-item">
+                        <span>Base Costs:</span>
+                        <span>₹${(details.customerBaseCost).toFixed(2)}</span>
+                    </div>
+                    <div class="material-details">Moulding: ₹${details.moulding.cost.toFixed(2)} + Front: ₹${details.frontCost.cost.toFixed(2)} + Back: ₹${details.backCost.cost.toFixed(2)}</div>
+                    <div class="material-details">LGP Material: ₹${details.lgpCost.cost.toFixed(2)} + Print: ₹${details.printCharge.toFixed(2)} + LGP Service: ₹${details.lgpServiceCharge.toFixed(2)} + Making: ₹${CONFIG.makingCharges.toFixed(2)}</div>
+                    <div class="summary-item">
+                        <span>Marked Up Base (×2):</span>
+                        <span>₹${(details.customerBaseCost * CONFIG.customerMarkup).toFixed(2)}</span>
+                    </div>`;
+
+            // Show additional charges for customer
+            internalHTML += details.additionalCharges.breakdown.map(item => `
+                <div class="summary-item">
+                    <span>${item.name}:</span>
+                    <span>₹${item.amount.toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            internalHTML += `
+                    <div class="summary-item customer-rate">
+                        <span>Total Customer Rate:</span>
+                        <span>₹${customerRate.toFixed(2)}</span>
+                    </div>
+                </div>
+
+                <div class="breakdown-section">
+                    <div class="breakdown-section-title">Wholesale Rate Detailed Breakdown</div>
+                    <div class="summary-item">
+                        <span>Base Costs:</span>
+                        <span>₹${(details.wholesaleBaseCost).toFixed(2)}</span>
+                    </div>
+                    <div class="material-details">Moulding: ₹${details.moulding.cost.toFixed(2)} + Front: ₹${details.frontCost.cost.toFixed(2)} + Back: ₹${details.backCost.cost.toFixed(2)}</div>
+                    <div class="material-details">LGP Material: ₹${details.lgpCost.cost.toFixed(2)} + LGP Service: ₹${details.lgpServiceCharge.toFixed(2)} + Making: ₹${CONFIG.makingCharges.toFixed(2)}</div>
+                    <div class="summary-item">
+                        <span>Marked Up Base (×1.5):</span>
+                        <span>₹${(details.wholesaleBaseCost * CONFIG.wholesaleMarkup).toFixed(2)}</span>
+                    </div>`;
+
+            if (details.printCharge > 0) {
+                internalHTML += `
+                    <div class="summary-item">
+                        <span>Print/Poster/Custom:</span>
+                        <span>₹${details.printCharge.toFixed(2)}</span>
+                    </div>`;
+            }
+
+            // Show additional charges for wholesale
+            internalHTML += details.additionalCharges.breakdown.map(item => `
+                <div class="summary-item">
+                    <span>${item.name}:</span>
+                    <span>₹${item.amount.toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            internalHTML += `
+                    <div class="summary-item wholesale-rate">
+                        <span>Total Wholesale Rate:</span>
+                        <span>₹${wholesaleRate.toFixed(2)}</span>
+                    </div>
+                </div>
+
+                <div class="breakdown-section">
+                    <div class="breakdown-section-title">Internal Cost Breakdown (No Markup)</div>
+                    <div class="summary-item">
+                        <span>Moulding Cost:</span>
+                        <span>₹${details.moulding.cost.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Front Material (${details.frontCost.name}):</span>
+                        <span>₹${details.frontCost.cost.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Back Material (${details.backMat}):</span>
+                        <span>₹${details.backCost.cost.toFixed(2)}</span>
+                    </div>`;
+
+            if (details.lgpCost.cost > 0) {
+                internalHTML += `
+                    <div class="summary-item">
+                        <span>LGP Light Material:</span>
+                        <span>₹${details.lgpCost.cost.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>LGP Service Charge:</span>
+                        <span>₹${details.lgpServiceCharge.toFixed(2)}</span>
+                    </div>`;
+            }
+
+            internalHTML += `
+                    <div class="summary-item">
+                        <span>Making Charges:</span>
+                        <span>₹${CONFIG.makingCharges.toFixed(2)}</span>
+                    </div>`;
+
+            if (details.printCharge > 0) {
+                internalHTML += `
+                    <div class="summary-item">
+                        <span>Print/Poster/Custom:</span>
+                        <span>₹${details.printCharge.toFixed(2)}</span>
+                    </div>`;
+            }
+
+            internalHTML += `
+                    <div class="summary-item">
+                        <span>Additional Charges:</span>
+                        <span>₹${details.additionalCharges.total.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item customer-rate">
+                        <span>Total Production Cost:</span>
+                        <span>₹${finalCost.toFixed(2)}</span>
+                    </div>
+                </div>`;
+
+            elements.internalBreakdownContent.innerHTML = internalHTML;
+        }
+
+        // Toggle details visibility
+        function toggleDetails() {
+            if (elements.internalBreakdown.style.display === "none" || elements.internalBreakdown.style.display === "") {
+                elements.internalBreakdown.style.display = "block";
+                elements.toggleDetailsBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Internal Details';
+            } else {
+                elements.internalBreakdown.style.display = "none";
+                elements.toggleDetailsBtn.innerHTML = '<i class="fas fa-eye"></i> Show Internal Details';
+            }
+        }
+
+        // Reset the form
+        function resetForm() {
+            // Reset form elements
+            elements.mouldingSize.selectedIndex = 0;
+            elements.mouldingRate.value = '';
+            elements.frameWidth.value = '';
+            elements.frameLength.value = '';
+            elements.frontMaterial.selectedIndex = 0;
+            elements.backMaterial.selectedIndex = 0;
+
+            // Reset product type to 'none'
+            document.querySelector('input[name="productType"][value="none"]').checked = true;
+
+            // Reset dropdown and custom rate
+            elements.sizeOptions.innerHTML = '';
+            elements.sizeOptions.disabled = true;
+            elements.customRate.value = '';
+            elements.customRate.disabled = true;
+
+            // Uncheck checkboxes
+            elements.urgentCheckbox.checked = false;
+            elements.editingCheckbox.checked = false;
+            elements.lgpLightCheckbox.checked = false;
+
+            // Clear results and details
+            elements.result.textContent = '';
+            elements.rateComparison.style.display = 'none';
+            elements.internalBreakdown.style.display = 'none';
+            elements.toggleDetailsBtn.innerHTML = '<i class="fas fa-eye"></i> Show Internal Details';
+
+            // Clear errors
+            Object.keys(errorElements).forEach(key => {
+                errorElements[key].style.display = 'none';
+                const inputEl = document.getElementById(key);
+                if (inputEl) inputEl.classList.remove('input-error');
+            });
+
+            // Refresh dropdown options
+            showDropdownOptions();
+        }
+
+        // Initialize the application when the page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
